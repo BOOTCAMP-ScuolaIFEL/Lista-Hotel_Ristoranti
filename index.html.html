@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lista Hotel & Ristoranti</title>
+  <style>
+    :root { --accent:#4CAF50; --accent-2:#2563eb; --bg:#f5f7fb; --text:#1f2937; --muted:#6b7280; }
+    *{ box-sizing:border-box }
+    body{ margin:0; font-family:system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; background:var(--bg); color:var(--text); }
+    header{ padding:28px 16px 8px; text-align:center }
+    h1{ margin:0 0 6px; font-size:clamp(22px, 2.6vw, 32px) }
+    .sub{ color:var(--muted); font-size:14px }
+
+    .container{ max-width:1100px; margin:20px auto 48px; padding:0 16px }
+    .tabs{ display:flex; gap:10px; justify-content:center; margin-bottom:16px; }
+    .tab-btn{ border:none; background:#fff; color:var(--text); padding:10px 14px; border-radius:999px; box-shadow:0 1px 3px rgba(0,0,0,.08); cursor:pointer; font-weight:600 }
+    .tab-btn[aria-selected="true"]{ background:var(--text); color:#fff }
+    .search-wrap{ display:flex; justify-content:center; margin: 10px 0 22px }
+    .search{ width:min(680px, 100%); padding:12px 14px; border-radius:12px; border:1px solid #d1d5db; background:#fff; font-size:16px }
+    .grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:18px }
+    .card{ background:#fff; border-radius:16px; padding:18px; box-shadow:0 6px 16px rgba(0,0,0,.08); transition:transform .2s ease, box-shadow .2s ease }
+    .card:hover{ transform:translateY(-4px); box-shadow:0 12px 28px rgba(0,0,0,.12) }
+    .name{ font-weight:800; margin:2px 0 6px; font-size:18px }
+    .addr{ color:var(--muted); font-size:14px; margin-bottom:12px }
+    .actions{ display:flex; gap:8px; flex-wrap:wrap }
+    .btn{ display:inline-block; text-decoration:none; padding:8px 12px; border-radius:10px; font-weight:700; font-size:14px; color:#fff }
+    .btn-site{ background:var(--accent) }
+    .btn-maps{ background:var(--accent-2) }
+    .section{ display:none }
+    .section.active{ display:block }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Lista Hotel & Ristoranti</h1>
+    <p class="sub">Consulta e filtra le strutture consigliate. Usa i tab per passare tra Hotel e Ristoranti.</p>
+  </header>
+  <div class="container">
+    <div class="tabs" role="tablist">
+      <button class="tab-btn" role="tab" id="tab-hotel" aria-controls="panel-hotel" aria-selected="true">Hotel</button>
+      <button class="tab-btn" role="tab" id="tab-food" aria-controls="panel-food" aria-selected="false">Ristoranti</button>
+    </div>
+    <div class="search-wrap">
+      <input id="search" class="search" type="text" placeholder="Cerca per nome o indirizzo..." />
+    </div>
+    <!-- HOTEL -->
+    <section id="panel-hotel" class="section active">
+      <div class="grid">
+        <article class="card" data-name="Colonna Palace Hotel" data-address="Piazza di Montecitorio, 12"><div class="name">Colonna Palace Hotel</div><div class="addr">Piazza di Montecitorio, 12</div><div class="actions"><a class="btn btn-site" href="https://www.hotelcolonnapalace.com/it/" target="_blank">Vai al sito</a></div></article>
+        <article class="card" data-name="Hotel Vite 21" data-address="Via delle Tre Madonne, 20"><div class="name">Hotel Vite 21</div><div class="addr">Via delle Tre Madonne, 20</div><div class="actions"><a class="btn btn-site" href="https://namanhotellerie.com/it/" target="_blank">Vai al sito</a></div></article>
+        <article class="card" data-name="Mood 44" data-address="Vicolo della Torretta, 44"><div class="name">Mood 44</div><div class="addr">Vicolo della Torretta, 44</div><div class="actions"><a class="btn btn-site" href="https://www.mood44.com/" target="_blank">Vai al sito</a></div></article>
+        <article class="card" data-name="Trevi & Pantheon Luxury" data-address="Via di Pietra, 84"><div class="name">Trevi & Pantheon Luxury</div><div class="addr">Via di Pietra, 84</div><div class="actions"><a class="btn btn-site" href="https://trevi-pantheon-luxury-rooms-rome.hotelmix.it/" target="_blank">Vai al sito</a></div></article>
+        <article class="card" data-name="Hotel 55 Fifty Five" data-address="Via della Vite, 13"><div class="name">Hotel 55 Fifty Five</div><div class="addr">Via della Vite, 13</div><div class="actions"><a class="btn btn-site" href="https://www.hotelfiftyfive.com/" target="_blank">Vai al sito</a></div></article>
+        <article class="card" data-name="Locanda Piazza del Parlamento" data-address="Via dei Prefetti, 46"><div class="name">Locanda Piazza del Parlamento</div><div class="addr">Via dei Prefetti, 46</div><div class="actions"><a class="btn btn-site" href="https://locandapiazzaparlamentoroma.com/" target="_blank">Vai al sito</a></div></article>
+        <article class="card" data-name="Dulcis Inn Pantheon" data-address="Via della Scrofa, 41"><div class="name">Dulcis Inn Pantheon</div><div class="addr">Via della Scrofa, 41</div><div class="actions"><a class="btn btn-maps" href="https://maps.app.goo.gl/kYLW6JLezPqP84CU9" target="_blank">Apri in Maps</a></div></article>
+        <article class="card" data-name="Hotel Pace Helvezia" data-address="Via IV Novembre, 104"><div class="name">Hotel Pace Helvezia</div><div class="addr">Via IV Novembre, 104</div><div class="actions"><a class="btn btn-site" href="https://www.hotelpacehelveziaroma.it/" target="_blank">Vai al sito</a></div></article>
+      </div>
+    </section>
+    <!-- RISTORANTI -->
+    <section id="panel-food" class="section">
+      <div class="grid">
+        <article class="card" data-name="Coso" data-address="Via in Lucina 16L"><div class="name">Coso</div><div class="addr">Via in Lucina 16L</div><div class="actions"><a class="btn btn-site" href="https://cosoristorante.com/" target="_blank">Vai al sito</a></div></article>
+        <article class="card" data-name="Ginger" data-address="Via Borgognona 43-46"><div class="name">Ginger</div><div class="addr">Via Borgognona 43-46</div><div class="actions"><a class="btn btn-site" href="https://gingersaporiesalute.com/" target="_blank">Vai al sito</a></div></article>
+        <article class="card" data-name="Caffè Olimpia" data-address="Via in Lucina 27"><div class="name">Caffè Olimpia</div><div class="addr">Via in Lucina 27</div><div class="actions"><a class="btn btn-site" href="https://caffeolimpia.it/" target="_blank">Vai al sito</a></div></article>
+        <article class="card" data-name="Obicà" data-address="Via dei Prefetti 26a"><div class="name">Obicà</div><div class="addr">Via dei Prefetti 26a</div><div class="actions"><a class="btn btn-site" href="https://www.obica.com/ristoranti/roma-parlamento" target="_blank">Vai al sito</a></div></article>
+        <article class="card" data-name="Oste Cavour" data-address="Piazza Cavour 19/21"><div class="name">Oste Cavour</div><div class="addr">Piazza Cavour 19/21</div><div class="actions"><a class="btn btn-maps" href="https://maps.google.com/?q=Oste%20Cavour, Piazza Cavour 19/21, Roma" target="_blank">Apri in Maps</a></div></article>
+        <article class="card" data-name="Frezza Cucina de coccio" data-address="Via della Frezza 64/65"><div class="name">Frezza Cucina de coccio</div><div class="addr">Via della Frezza 64/65</div><div class="actions"><a class="btn btn-site" href="https://frezzaromana.it/" target="_blank">Vai al sito</a></div></article>
+      </div>
+    </section>
+  </div>
+  <script>
+    (function(){
+      var tabs={hotel:{button:document.getElementById('tab-hotel'),panel:document.getElementById('panel-hotel')},food:{button:document.getElementById('tab-food'),panel:document.getElementById('panel-food')}};
+      function selectTab(n){Object.keys(tabs).forEach(function(k){var a=k===n;tabs[k].button.setAttribute('aria-selected',a);tabs[k].panel.classList.toggle('active',a);});document.getElementById('search').value='';filterActive('');}
+      tabs.hotel.button.addEventListener('click',function(){selectTab('hotel')});tabs.food.button.addEventListener('click',function(){selectTab('food')});
+      var s=document.getElementById('search');s.addEventListener('input',function(){filterActive(s.value.trim().toLowerCase());});
+      function filterActive(q){var g=document.querySelector('.section.active .grid');if(!g)return;[].slice.call(g.querySelectorAll('.card')).forEach(function(c){var t=(c.getAttribute('data-name')+' '+c.getAttribute('data-address')).toLowerCase();c.style.display=t.indexOf(q)!==-1?'':'none';});}
+    })();
+  </script>
+</body>
+</html>
